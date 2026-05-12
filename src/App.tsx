@@ -511,7 +511,7 @@ const [deletedPortfolioSymbols, setDeletedPortfolioSymbols] = useState<string[]>
   const growGap = growPct - phaseData.growthPct;
   const needRebal = Math.abs(divGap) > 5 || Math.abs(growGap) > 5;
 
-  const allocationMessage = (() => {
+  const allocationMessage = useMemo(() => {
     if (!needRebal) return "Portfolio aligned";
 
     if (growGap > 5) {
@@ -523,15 +523,15 @@ const [deletedPortfolioSymbols, setDeletedPortfolioSymbols] = useState<string[]>
     }
 
     if (divGap < -5) {
-      return `Increase Dividend +${fmt(Math.abs(divGap))}%`;
+      return `Dividend lowerweight -${fmt(Math.abs(divGap))}%`;
     }
 
     if (growGap < -5) {
-      return `Increase Growth +${fmt(Math.abs(growGap))}%`;
+      return `Growth lowerweight -${fmt(Math.abs(growGap))}%`;
     }
 
-    return "Portfolio aligned";
-  })();
+    return "Review allocation";
+  }, [needRebal, growGap, divGap]);
 
   const totalBuyCash = num(
     summary.totalBuyNeed ?? summary.total_buy_need ?? summary.buyNeed
